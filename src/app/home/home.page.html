@@ -1,20 +1,23 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Consulta CEP</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-label position="floating">Digite o CEP</ion-label>
+    <ion-input [(ngModel)]="cep" type="text" maxlength="9"></ion-input>
+  </ion-item>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <ion-button expand="block" (click)="consultarCep()">CONSULTAR</ion-button>
+
+  <ion-card>
+    <ion-card-content>
+      <p><b>Logradouro:</b> {{ endereco?.logradouro || '' }}</p>
+      <p><b>Bairro:</b> {{ endereco?.bairro || '' }}</p>
+      <p><b>Cidade:</b> {{ endereco?.localidade || '' }}</p>
+      <p><b>Estado:</b> {{ endereco?.uf || '' }}</p>
+    </ion-card-content>
+  </ion-card>
 </ion-content>
