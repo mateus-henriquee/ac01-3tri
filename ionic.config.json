@@ -1,0 +1,7 @@
+{
+  "name": "ac01-3tri",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
